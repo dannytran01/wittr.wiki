@@ -1,0 +1,60 @@
+Danny's side note in learning MD. Two spaces for new lines  
+Indent == 4 spaces...more wtf  
+
+1. [Cache API](#cache_api)
+   1. [Open Cache](#open_cache)
+   2. [Add to Cache](#add_to_cache)
+   3. [Get from Cache](#get_from_cache)
+   4. [When to store](#when_to_store)
+
+# <a name="cache-api"></a>Cache API
+
+***
+**Problem**: Load Web App without the network  
+**Requirement**: A location to store resource (e.g. HTML, CSS, js, imgs...).
+
+**Solution**: Cache API returns cache object from the global, and can be done without a network
+
+## <a name="open_cache"></a>Open Cache
+To open: use this to return a promise with a cache of that name  
+```
+caches.open('the-key').then(cache => 
+    //do something`  
+});
+```
+* If the browser hasn't opened that 'the-key' named cache before, it will create it and then return that cache
+* Cache box will contain request and response pair from any secure origin
+
+## <a name="add_to_cache"></a>Add to Cache
+To add: use this map-like method:
+```
+cache.put(request, response);
+
+cache.addAll([
+   '/foo',
+   '/bar'
+]);
+```
+* First method, first param can be a request or a URL
+* Can get all the URLS, **fetch **them, and put the request-response pairs into the cache
+    * Is considered atomic (If any of these fail, none of the request-response pairs will be added)
+
+## <a name="get_from_cache"></a>Get from Cache
+```
+cache.match(request);
+```
+Pass in request or a URL to get a promise for a matching response if found or NULL otherwise
+
+## <a name="when_to_store"></a>Storing in Cache
+* When a browser runs the service worker for the first time, the **install event** happens
+    * Service worker doesn't take over until the install is completed
+    * Excellent opportunity to get every thing from the network and create a cache for them
+
+Set up example within the service worker
+```
+self.addEventListener('install', function(event) {
+   //signal the progress of the install, param is a promise, program notify install is complete when promise resolves
+   event.waitUntil( 
+   );
+   //if promise fails, the service worker will be discarded
+});
