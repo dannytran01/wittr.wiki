@@ -14,9 +14,9 @@ Indent == 4 spaces...more wtf
 
 ## <a name="activate_sw"></a>Activating Service Worker
 This is used when a service worker needs to perform some task upon activation (e.g. like disabling an old cache)
+
 ```
 self.addEventListener('activate', function(event){
-
 });
 ```
 
