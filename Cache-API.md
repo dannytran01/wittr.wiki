@@ -1,11 +1,18 @@
 Danny's side note in learning MD. Two spaces for new lines  
 Indent == 4 spaces...more wtf  
 
+1. [Service Worker API](#service_api)
+   1. [Activate Worker](#activate_sw)
 1. [Cache API](#cache_api)
    1. [Open Cache](#open_cache)
    2. [Add to Cache](#add_to_cache)
    3. [Get from Cache](#get_from_cache)
    4. [When to store](#when_to_store)
+
+# <a name="service_api"></a>Service Worker API
+
+## <a name="activate_sw"></a>Activating Service Worker
+This is used when a service worker needs to perform some task upon activation (e.g. like disabling an old cache)
 
 # <a name="cache-api"></a>Cache API
 
