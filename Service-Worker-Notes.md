@@ -41,9 +41,16 @@ cache.addAll([
 
 ## <a name="get_from_cache"></a>Get from Cache
 ```
-cache.match(request);
+caches.match(event.request).then(response => {
+   if(response){
+       return response;
+   }
+   else{
+       return fetch(event.request);
+   }
+});
 ```
-Pass in request or a URL to get a promise for a matching response if found or NULL otherwise
+Pass in request or a URL to get a **promise** for a matching response if found or undefined otherwise. Can use a boolean check on the response and return another promise else like a fetch.
 
 ## <a name="when_to_store"></a>Storing in Cache
 * When a browser runs the service worker for the first time, the **install event** happens
