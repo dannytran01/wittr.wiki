@@ -80,10 +80,10 @@ self.addEventListener('install', function(event) {
 });
 
 ## <a name="delete_cache"></a>Deleting Cache
-
+  
 ```
 caches.delete(cacheName);
 caches.key(); //returns get names of all caches
 ```
 
-Both  methods return a promise.
+Both  methods return a promise.  
