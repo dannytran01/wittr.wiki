@@ -78,6 +78,7 @@ self.addEventListener('install', function(event) {
    );
    //if promise fails, the service worker will be discarded
 });
+```
 
 ## <a name="delete_cache"></a>Deleting Cache
   
