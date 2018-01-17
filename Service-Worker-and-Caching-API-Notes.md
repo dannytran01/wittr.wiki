@@ -8,11 +8,17 @@ Indent == 4 spaces...more wtf
    2. [Add to Cache](#add_to_cache)
    3. [Get from Cache](#get_from_cache)
    4. [When to store](#when_to_store)
+   5. [Delete Cache](#delete_cache)
 
 # <a name="service_api"></a>Service Worker API
 
 ## <a name="activate_sw"></a>Activating Service Worker
 This is used when a service worker needs to perform some task upon activation (e.g. like disabling an old cache)
+```
+self.addEventListener('activate', function(event){
+
+});
+```
 
 # <a name="cache-api"></a>Cache API
 
@@ -72,3 +78,11 @@ self.addEventListener('install', function(event) {
    );
    //if promise fails, the service worker will be discarded
 });
+
+## <a name="delete_cache"></a>Deleting Cache
+```
+caches.delete(cacheName);
+
+caches.key(); //returns get names of all caches
+```
+Both  methods return a promise.
