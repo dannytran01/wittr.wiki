@@ -71,15 +71,16 @@ if(!navigator.serviceWorker.controller){
 }
 
 //Check properties for status
-if(reg.waiting){
+if(reg.waiting){ //sw is already waiting
 }
 
-if(reg.installing){
+if(reg.installing){ //updated working is installing
 }
 
-//Telling user when update is found
+//listen and tells user when update is found, tracks progress then wait for installed
 reg.addEventListener('updatefound', () => {
-   reg.installing.addEventListener('statechange', () => {
+   var sw = reg.installing;
+   sw.addEventListener('statechange', () => {
       if(this.state == 'installed'){
          //update ready
       }
