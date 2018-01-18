@@ -2,6 +2,7 @@ Danny's side note in learning MD. Two spaces for new lines
 Indent == 4 spaces...more wtf  
 
 1. [Service Worker API](#service_api)
+   1. [Install Worker](#install_sw)
    1. [Activate Worker](#activate_sw)
    1. [Service Worker Life Cycle](#life_cycle_sw)
 1. [Cache API](#cache_api)
@@ -13,8 +14,27 @@ Indent == 4 spaces...more wtf
 
 # <a name="service_api"></a>Service Worker API
 
+## <a name="install_sw"></a>Installing Service Worker
+Allow service worker to do something like create a new cache when it's being installed
+```
+self.addEventListener('install', function(event) {
+  event.waitUntil(
+    caches.open(staticCacheName).then(function(cache) {
+      return cache.addAll([
+        '/',
+        'js/main.js',
+        'css/main.css',
+        'imgs/icon.png',
+        'https://fonts.gstatic.com/s/roboto/v15/2UX7WLTfW3W8TclTUvlFyQ.woff',
+        'https://fonts.gstatic.com/s/roboto/v15/d-6IYplOFocCacKzxwXSOD8E0i7KZn-EPnyo3HZu7kw.woff'
+      ]);
+    })
+  );
+});
+```
+
 ## <a name="activate_sw"></a>Activating Service Worker
-This is used when a service worker needs to perform some task upon activation (e.g. like disabling an old cache)
+Allow service worker to perform some task upon activation/replacing old service worker (e.g. like disabling an old cache)
 
 ```
 self.addEventListener('activate', function(event){
