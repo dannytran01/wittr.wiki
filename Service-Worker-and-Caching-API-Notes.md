@@ -3,6 +3,7 @@ Indent == 4 spaces...more wtf
 
 1. [Service Worker API](#service_api)
    1. [Activate Worker](#activate_sw)
+   1. [Service Worker Life Cycle](#life_cycle_sw)
 1. [Cache API](#cache_api)
    1. [Open Cache](#open_cache)
    2. [Add to Cache](#add_to_cache)
@@ -18,6 +19,50 @@ This is used when a service worker needs to perform some task upon activation (e
 ```
 self.addEventListener('activate', function(event){
 });
+```
+
+## <a name="life_cycle_sw"></a>Service Worker Life Cycle
+Upon service worker registration, you'll have access to the **registration object**
+```
+navigator.serviceWorker.register('/sw.js').then(reg => {
+   //methods
+   reg.unregister();
+   reg.update();
+
+   //properties
+   reg.installing;
+   reg.waiting;
+   reg.active;
+
+   //events 
+   reg.addEventListener('updatefound', function(){
+      //reg.installing has changed
+   });
+});
+```
+**Note:** Again, a service worker may be thrown away if the install fails
+
+On service worker, you can check **states**  
+```
+var sw = reg.installing;
+console.log(sw.state); //...logs "installing"
+```
+State list:
+* installing
+* installed
+* activating
+* activated //sw ready to receive fetch events
+* redundant //sw is being superseded by another sw or fails to install
+```
+//Event is fired every time the state changes:
+sw.addEventListener('statechange', () => {
+   
+});
+```
+
+Point to "this" service worker - use this to tell the user when the service worker is ready
+```
+navigator.serviceWorker.controller
 ```
 
 # <a name="cache-api"></a>Cache API
