@@ -67,7 +67,7 @@ On service worker, you can check **states**
 var sw = reg.installing;
 console.log(sw.state); //...logs "installing"
 ```
-State list:
+### State list
 * installing
 * installed
 * activating
@@ -110,11 +110,23 @@ reg.addEventListener('updatefound', () => {
 
 ### Skip waiting
 Can call global service worker to skip waiting. The signal says that this sw shouldn't queue behind another sw.     
-Commonly used in installed so that the newest one can take over when user hits **refresh button**  
+Commonly used in installed so that the newest one can take over immediately OR impl when user hits **refresh button**  
   
 Need to first allow the page to send a message to the service worker using
 ```
+//Page send message
 reg.installing.postMessage({foo: 'bar'});
+
+//service worker listen using
+self.addEventListener('message', event => {
+   //get data using - perfect for checking and calling self.skipWaiting() //self because it's global
+   event.data
+});
+
+//page gets an event when "navigator.serviceWorker.controller" has changed - great for using this as a signal to reload page
+navigator.serviceWorker.addEventListener('controllerchange' () => {
+   //navigator.serviceWorker.controller HAS CHANGED
+});
 ```
 
 # <a name="cache-api"></a>Cache API
