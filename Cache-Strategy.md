@@ -75,7 +75,7 @@ self.addEventListener('activate', function(event) {
 ```
 
 ### Optimal solution
-**Cache Age** A resource has a set age, if the year is not zero, updates are fetch from the HTTP cache (another private cache) - changes made from the web server won't be pushed unless the HTTP cache is updated.
+**Cache Age** A resource has a set age, if the age is not zero, and updates are fetch from the HTTP cache (another private cache) - changes made from the web server won't be pushed to your browser unless the HTTP cache is updated.
 
 **In production system** versioning is best practice. Resources have a tag like "2fee7ea" and when update happens to something like the CSS file, the build script could update the staticCacheName seen on [scalable caching](#scalable_update).
 * Version number of staticCacheName can also reflect on the things that it caches using the short-git-hash variable like 
