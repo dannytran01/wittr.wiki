@@ -81,7 +81,7 @@ sw.addEventListener('statechange', () => {
    }
 });
 ```
-
+### Service worker state in action
 Point to "this" service worker - use this to tell the user when the service worker is ready
 ```
 navigator.serviceWorker.controller
@@ -108,6 +108,14 @@ reg.addEventListener('updatefound', () => {
 });
 ```
 
+### Skip waiting
+Can call global service worker to skip waiting. The signal says that this sw shouldn't queue behind another sw.     
+Commonly used in installed so that the newest one can take over when user hits **refresh button**  
+  
+Need to first allow the page to send a message to the service worker using
+```
+reg.installing.postMessage({foo: 'bar'});
+```
 
 # <a name="cache-api"></a>Cache API
 
