@@ -37,3 +37,5 @@ self.addEventListener('activate', function(event) {
 });
 ```
 ## <a name="scalable_update"></a>Scalable Caching
+**Problem**: The [simple solution](#simple_update) manually updates the version from '1' to '2'; however, a user may be using version '10' and we are currently on version '20'. This may cause the cache to **REMAIN** on the browser because we didn't delete the right version.
+**Solution**: We iterate 
