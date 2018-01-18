@@ -12,12 +12,10 @@
 
 # <a name="unobstrucive_update"></a>Unobtrusive app updates
 ## <a name="simple_update"></a>Simple Solution
+Given a service worker below, we update the private cache 'wittr-static-v1' to 'wittr-static-v2' MANUALLY resulting the code below. (We made a change in the public/scss/_theme.scss file so that the new cache from css/main.css will show up in 'wittr-static-v2'
 ```
 self.addEventListener('install', function(event) {
   event.waitUntil(
-    // TODO: change the site's theme, eg swap the vars in public/scss/_theme.scss
-    // Ensure at least $primary-color changes
-    // TODO: change cache name to 'wittr-static-v2'
     caches.open('wittr-static-v2').then(function(cache) {
       return cache.addAll([
         '/',
@@ -31,6 +29,7 @@ self.addEventListener('install', function(event) {
   );
 });
 
+//waits for service worker to activate then deletes the old cache
 self.addEventListener('activate', function(event) {
   event.waitUntil(
       caches.delete('wittr-static-v1')
