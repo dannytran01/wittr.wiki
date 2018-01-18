@@ -129,7 +129,7 @@ navigator.serviceWorker.addEventListener('controllerchange' () => {
 });
 ```
 
-# <a name="cache-api"></a>Cache API
+# <a name="cache_api"></a>Cache API
 
 ***
 **Problem**: Load Web App without the network  
