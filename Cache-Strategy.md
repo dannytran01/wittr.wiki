@@ -38,4 +38,38 @@ self.addEventListener('activate', function(event) {
 ```
 ## <a name="scalable_update"></a>Scalable Caching
 **Problem**: The [simple solution](#simple_update) manually updates the version from '1' to '2'; however, a user may be using version '10' and we are currently on version '20'. This may cause the cache to **REMAIN** on the browser because we didn't delete the right version.
-**Solution**: We iterate 
+**Solution**: We iterate through the cache keys using some sort of prefix so that all previous version are deleted
+```
+var staticCacheName = 'wittr-static-v3';
+
+self.addEventListener('install', function(event) {
+  event.waitUntil(
+    //Use current based on some config
+    caches.open(staticCacheName).then(function(cache) {
+      return cache.addAll([
+        '/',
+        'js/main.js',
+        'css/main.css',
+        'imgs/icon.png',
+        'https://fonts.gstatic.com/s/roboto/v15/2UX7WLTfW3W8TclTUvlFyQ.woff',
+        'https://fonts.gstatic.com/s/roboto/v15/d-6IYplOFocCacKzxwXSOD8E0i7KZn-EPnyo3HZu7kw.woff'
+      ]);
+    })
+  );
+});
+
+self.addEventListener('activate', function(event) {
+
+    event.waitUntil(
+        caches.keys().then(names => {
+            return Promise.all(names.filter(name => {
+                    //Delete 'wittr' unless it's the current 
+                    return name.startsWith('wittr-') && name != staticCacheName;
+                }).map(name => {
+                    return caches.delete(name);
+                })
+            );
+        })
+    );
+});
+```
