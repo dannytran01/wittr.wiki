@@ -2,7 +2,7 @@
 * [Unobtrusive app updates](#unobstrucive_update)
     * [Simple Solution](#simple_update)
     * [Scalable Caching](#scalable_update)
-* Get user onto the latest version
+* [Get user onto the latest version](#latest_ver)
 * Continually update cache of posts
 * Cache photos
 * Cache avatars
@@ -83,3 +83,6 @@ self.addEventListener('activate', function(event) {
 var staticCacheName = 'wittr-static-8fe4b8f'
 ```
 So if one resource changes, the staticCacheName version changes alongside. This is great because css/main-2fee7ea.css can change and other/old resources like 'js/main-a4929ce.js' can remain the same, and when the service worker updates to the newest version based on staticCacheName, the other/old resources stays put, and only the css is updated.
+
+# <a name="latest_ver"></a>Get user onto the latest version
+**Problem:** Desire to get user into latest version, but user may not take forever to exit the old service worker
