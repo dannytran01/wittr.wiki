@@ -1,5 +1,7 @@
 # Achieving Full Offline
 * [Unobtrusive app updates](#unobstrucive_update)
+    * [Simple Solution](#simple_update)
+    * [Scalable Caching](#scalable_update)
 * Get user onto the latest version
 * Continually update cache of posts
 * Cache photos
@@ -8,4 +10,31 @@
 ### Side notes:
 * Cache does not get updated until the next service worker is installed (close all tabs or force reload)
 
-## <a name="unobstrucive_update"></a>Unobtrusive app updates
+# <a name="unobstrucive_update"></a>Unobtrusive app updates
+## <a name="simple_update"></a>Simple Solution
+```
+self.addEventListener('install', function(event) {
+  event.waitUntil(
+    // TODO: change the site's theme, eg swap the vars in public/scss/_theme.scss
+    // Ensure at least $primary-color changes
+    // TODO: change cache name to 'wittr-static-v2'
+    caches.open('wittr-static-v2').then(function(cache) {
+      return cache.addAll([
+        '/',
+        'js/main.js',
+        'css/main.css',
+        'imgs/icon.png',
+        'https://fonts.gstatic.com/s/roboto/v15/2UX7WLTfW3W8TclTUvlFyQ.woff',
+        'https://fonts.gstatic.com/s/roboto/v15/d-6IYplOFocCacKzxwXSOD8E0i7KZn-EPnyo3HZu7kw.woff'
+      ]);
+    })
+  );
+});
+
+self.addEventListener('activate', function(event) {
+  event.waitUntil(
+      caches.delete('wittr-static-v1')
+  );
+});
+```
+## <a name="scalable_update"></a>Scalable Caching
