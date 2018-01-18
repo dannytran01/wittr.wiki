@@ -56,14 +56,37 @@ State list:
 ```
 //Event is fired every time the state changes:
 sw.addEventListener('statechange', () => {
-   
+   if(this.state == 'installed'){
+      //do something when the update was successfully installed and ready
+   }
 });
 ```
 
 Point to "this" service worker - use this to tell the user when the service worker is ready
 ```
 navigator.serviceWorker.controller
+
+//Use boolean check to see if the page is using a service worker
+if(!navigator.serviceWorker.controller){
+}
+
+//Check properties for status
+if(reg.waiting){
+}
+
+if(reg.installing){
+}
+
+//Telling user when update is found
+reg.addEventListener('updatefound', () => {
+   reg.installing.addEventListener('statechange', () => {
+      if(this.state == 'installed'){
+         //update ready
+      }
+   });
+});
 ```
+
 
 # <a name="cache-api"></a>Cache API
 
