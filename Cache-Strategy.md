@@ -37,7 +37,7 @@ self.addEventListener('activate', function(event) {
 });
 ```
 ## <a name="scalable_update"></a>Scalable Caching
-**Problem**: The [simple solution](#simple_update) manually updates the version from '1' to '2'; however, a user may be using version '10' and we are currently on version '20'. This may cause the cache to **REMAIN** on the browser because we didn't delete the right version.
+**Problem**: The [simple solution](#simple_update) manually updates the version from '1' to '2'; however, a user may be using version '10' and we are currently on version '20'. This may cause the cache to **REMAIN** on the browser because we didn't delete the right version.  
 **Solution**: We iterate through the cache keys using some sort of prefix so that all previous version are deleted
 ```
 var staticCacheName = 'wittr-static-v3';
@@ -73,3 +73,13 @@ self.addEventListener('activate', function(event) {
     );
 });
 ```
+
+### Optimal solution
+**Cache Age** A resource has a set age, if the year is not zero, updates are fetch from the HTTP cache (another private cache) - changes made from the web server won't be pushed unless the HTTP cache is updated.
+
+**In production system** versioning is best practice. Resources have a tag like "2fee7ea" and when update happens to something like the CSS file, the build script could update the staticCacheName seen on [scalable caching](#scalable_update).
+* Version number of staticCacheName can also reflect on the things that it caches using the short-git-hash variable like 
+```
+var staticCacheName = 'wittr-static-8fe4b8f'
+```
+So if one resource changes, the staticCacheName version changes alongside. This is great because css/main-2fee7ea.css can change and other/old resources like 'js/main-a4929ce.js' can remain the same, and when the service worker updates to the newest version based on staticCacheName, the other/old resources stays put, and only the css is updated.
