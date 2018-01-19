@@ -1,8 +1,9 @@
 1. [IndexDB](#idb)
     1. [Getting Started](#getting_started)
     2. [Using Indexed DB Promise Library](#idb_p_library)
-        1. Create DB and Data Store
-        1. Read from DB
+        1. [Create DB and Data Store](#create_db)
+        1. [Read from DB](#read_db)
+        1. [Write to DB](#write_db)
 
 # <a name="idb"></a>IndexDB
 
@@ -31,6 +32,7 @@
 **Library Link:** https://github.com/jakearchibald/idb 
 **Original API:** https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API
 
+### <a name="create_db"></a>Create DB and Data Store
 Starting - Create, update, remove object stores and indexes using the only allowable method:
 ```
 import idb from 'idb';
@@ -49,3 +51,29 @@ var dbPromise = idb.open('test-db', 1, upgradeDb => {
 ```
 Now you have the ability to get and set items into that dbPromise var.
 
+### <a name="read_db"></a>Read from DB
+1. Need to create a transaction
+2. pass objstore to use from the database AND transaction (transaction can have multiple object store)
+3. Call .get for the key of interest to return a promise that will resolve to a value
+
+```
+dbPromise.then(db => {
+   var tx = db.transaction('keyval');
+   var keyValStore = tx.objectStore('keyval');
+   return keyValStore.get('myKey');
+}).then(val = >{
+   console.log("The value for myKey is:" + val);
+});
+```
+
+### <a name="write_db"></a>Write to DB
+```
+dbPromise.then(db => {
+   var tx = db.transaction('keyval', 'readwrite');
+   var keyValStore = tx.objectStore('keyval');
+   keyValStore.put('myVal', 'myKey');
+   return tx.complete; //a promise
+}).then(() = >{
+   console.log("Successfully added new value");
+});
+```
