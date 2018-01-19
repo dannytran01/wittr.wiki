@@ -86,3 +86,42 @@ So if one resource changes, the staticCacheName version changes alongside. This 
 
 # <a name="latest_ver"></a>Get user onto the latest version
 **Problem:** Desire to get user into latest version, but user may not take forever to exit the old service worker
+**Solution:** While retaining an unobtrusive update, a notification is optimal to allow user to signal to their app that they are ready for a change. We do it with three steps
+1. In the controller, the page needs to tell the **newly installed** service worker to take over when the newest service worker is installed and waiting. This is done by sending a postMessage from worker.installing
+2. The service worker needs to have an event listener to listen for 'message'. these messages will be objects which one can specific check using 'event.data.obj' then call skipWaiting();
+3. Back to the controller, the new service worker has skipped waiting, and is installed, but changes won't take place until a page reload, so the reload is called next on the page
+```
+//The first part... service worker is being called in from 'reg.installing'
+IndexController.prototype._updateReady = function(worker) {
+  var toast = this._toastsView.show("New version available", {
+    buttons: ['refresh', 'dismiss']
+  });
+
+  toast.answer.then(function(answer) {
+    if (answer != 'refresh') return;
+    // TODO: 1st the page need to tell the service worker to skipWaiting
+      console.log("Sending message!");
+      worker.postMessage({message: "skipWaiting"});
+  });
+};
+
+//Second part: sw listen for the "message" event, and call
+// skipWaiting if you get the appropriate message
+
+self.addEventListener('message', event => {
+
+    console.log("Listening to message: " + event.data.message);
+   if(event.data.message == 'skipWaiting'){
+       console.log("Message is skip waiting!");
+       self.skipWaiting();
+   }
+});
+
+//Third part - the page listen for the controlling service worker changing
+  // and reload the page
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+       console.log("Calling reload!");
+       location.reload();
+  });
+```
+See pull request: "Lesson 2.25 Triggering an update - Task update reload"
