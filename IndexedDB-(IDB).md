@@ -1,6 +1,8 @@
 1. [IndexDB](#idb)
     1. [Getting Started](#getting_started)
     2. [Using Indexed DB Promise Library](#idb_p_library)
+        1. Create DB and Data Store
+        1. Read from DB
 
 # <a name="idb"></a>IndexDB
 
@@ -34,6 +36,16 @@ Starting - Create, update, remove object stores and indexes using the only allow
 import idb from 'idb';
 
 //Open existing db, version, if existing db and version doesn't exist/match, upgradeDb (setup callback) is called
-idb.open('test-db', 1, upgradeDb => {
+var dbPromise = idb.open('test-db', 1, upgradeDb => {
 });
 ```
+
+Create an object store and put a VALUE - KEY (WATCH OUT!)
+```
+var dbPromise = idb.open('test-db', 1, upgradeDb => {
+   var keyValStore = upgradeDb.createObjectStore('keyval');
+   keyValStore.put('myVal', 'myKey');
+});
+```
+Now you have the ability to get and set items into that dbPromise var.
+
