@@ -85,7 +85,7 @@ var staticCacheName = 'wittr-static-8fe4b8f'
 So if one resource changes, the staticCacheName version changes alongside. This is great because css/main-2fee7ea.css can change and other/old resources like 'js/main-a4929ce.js' can remain the same, and when the service worker updates to the newest version based on staticCacheName, the other/old resources stays put, and only the css is updated.
 
 # <a name="latest_ver"></a>Get user onto the latest version
-**Problem:** Desire to get user into latest version, but user may not take forever to exit the old service worker
+**Problem:** Desire to get user into latest version, but user may not take forever to exit the old service worker  
 **Solution:** While retaining an unobtrusive update, a notification is optimal to allow user to signal to their app that they are ready for a change. We do it with three steps
 1. In the controller, the page needs to tell the **newly installed** service worker to take over when the newest service worker is installed and waiting. This is done by sending a postMessage from worker.installing
 2. The service worker needs to have an event listener to listen for 'message'. these messages will be objects which one can specific check using 'event.data.obj' then call skipWaiting();
