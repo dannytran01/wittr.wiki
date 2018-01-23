@@ -125,3 +125,16 @@ return ageIndex.openCursor();
    if(!cursor) return;
    console.log('Check the first cursor value: ' , cursor.value.name); //name is a prop of that object...
 });
+
+//neat trick to iterate
+.then(logPerson(cursor) => {
+   if(!cursor) return;
+   console.log('Check the first cursor value: ' , cursor.value.name);
+   return cursor.continue().then(logPerson); <------ recursive loop
+});
+```
+Other common API:
+* return cursor.advance(2) //skip first two items
+* cursor.update(newValue)
+* cursor.delete()
+
