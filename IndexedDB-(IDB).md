@@ -79,3 +79,4 @@ dbPromise.then(db => {
 ```
 
 ## <a name="versioning"></a>Versioning in IDB
+When <a name="create_db"></a>creating a DB, you could 
