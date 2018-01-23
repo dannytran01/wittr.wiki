@@ -5,6 +5,7 @@
     1. [Create DB and Data Store](#create_db)
     1. [Read from DB](#read_db)
     1. [Write to DB](#write_db)
+1. [Versioning in IDB](#versioning)
 
 ## <a name="getting_started"></a>Getting Started
 **What is it?** A web platform database. Similar to NoSQL
@@ -76,3 +77,5 @@ dbPromise.then(db => {
    console.log("Successfully added new value");
 });
 ```
+
+## <a name="versioning"></a>Versioning in IDB
