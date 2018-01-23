@@ -96,3 +96,18 @@ var dbPromise = idb.open('test-db', 2, upgradeDb => {
 ```
 
 ## <a name="indexing"></a>Indexing in IDB
+1. Need to set during idb.open()
+2. Obtain the objectStore
+3. Create index with a name, and then the index column name
+
+```
+      case 2:
+         var peopleStore = upgradeDb.transaction.objectStore('people');
+         peopleStore.createIndex('indexName', 'columnToBeIndexed');
+```
+Then you can get the results using:
+
+```
+     var animalIndex = peopleStore.index('indexName');
+     return animalIndex.getAll('cat'); //like a WHERE columnToBeIndexed == 'cat'   
+```
