@@ -7,6 +7,7 @@
     1. [Write to DB](#write_db)
 1. [Versioning in IDB](#versioning)
 1. [Indexing in IDB](#indexing)
+1. [Cursor for Data Retrival](#cursor)
 
 ## <a name="getting_started"></a>Getting Started
 **What is it?** A web platform database. Similar to NoSQL
@@ -111,3 +112,16 @@ Then you can get the results using:
      var animalIndex = peopleStore.index('indexName');
      return animalIndex.getAll('cat'); //like a WHERE columnToBeIndexed == 'cat'   
 ```
+
+## <a name="cursor"></a>Cursor for Data Retrival
+Just like how we use it in SQL
+```
+//get cursor from the object store
+var peopleStore = tx.objectStore('people');
+var ageIndex = peopleStore.index('age');
+
+return ageIndex.openCursor();
+}).then(cursor => {
+   if(!cursor) return;
+   console.log('Check the first cursor value: ' , cursor.value.name); //name is a prop of that object...
+});
