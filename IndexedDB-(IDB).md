@@ -6,6 +6,7 @@
     1. [Read from DB](#read_db)
     1. [Write to DB](#write_db)
 1. [Versioning in IDB](#versioning)
+1. [Indexing in IDB](#indexing)
 
 ## <a name="getting_started"></a>Getting Started
 **What is it?** A web platform database. Similar to NoSQL
@@ -93,3 +94,5 @@ var dbPromise = idb.open('test-db', 2, upgradeDb => {
    }
 });
 ```
+
+## <a name="indexing"></a>Indexing in IDB
