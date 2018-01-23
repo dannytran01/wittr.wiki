@@ -79,4 +79,17 @@ dbPromise.then(db => {
 ```
 
 ## <a name="versioning"></a>Versioning in IDB
-When <a name="create_db"></a>creating a DB, you could 
+When [creating](#create_db) a DB, you could set versions 1, 2, 3...etc. Version 0 is the start of the 'oldVersion'.  
+With each database upgrade, one needs to version their db like this:
+```
+var dbPromise = idb.open('test-db', 2, upgradeDb => {
+   switch(upgradeDb.oldVersion){
+      //if 'keyval' was never made, make it now
+      case 0:
+         var keyValStore = upgradeDb.createObjectStore('keyval');
+         keyValStore.put("world", "hello");
+      case 1: 
+         upgradeDb.createObjectStore('people', {keyPath: 'name'});
+   }
+});
+```
