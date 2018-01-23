@@ -1,11 +1,10 @@
-1. [IndexDB](#idb)
-    1. [Getting Started](#getting_started)
-    2. [Using Indexed DB Promise Library](#idb_p_library)
-        1. [Create DB and Data Store](#create_db)
-        1. [Read from DB](#read_db)
-        1. [Write to DB](#write_db)
-
 # <a name="idb"></a>IndexDB
+
+1. [Getting Started](#getting_started)
+2. [Using Indexed DB Promise Library](#idb_p_library)
+    1. [Create DB and Data Store](#create_db)
+    1. [Read from DB](#read_db)
+    1. [Write to DB](#write_db)
 
 ## <a name="getting_started"></a>Getting Started
 **What is it?** A web platform database. Similar to NoSQL
