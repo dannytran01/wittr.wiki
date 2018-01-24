@@ -3,7 +3,8 @@
     * [Simple Solution](#simple_update)
     * [Scalable Caching](#scalable_update)
 * [Get user onto the latest version](#latest_ver)
-* Continually update cache of posts
+* [Continually update cache of posts](#continual_update)
+    * [Using IDB to store data](#idb_storage)
 * Cache photos
 * Cache avatars
 
@@ -125,3 +126,59 @@ self.addEventListener('message', event => {
   });
 ```
 See pull request: "Lesson 2.25 Triggering an update - Task update reload"
+
+# <a name="continual_update"></a>Continually update cache of posts
+When the web server is delivering data to our app, we continually store them to the browser database. This way we can tell the app to use those data first.
+
+## <a name="idb_storage"></a>Using IDB to store data
+
+Here the database is first opened to populate any cache data if they exist...GREAT for offline!
+```
+IndexController.prototype._showCachedMessages = function() {
+  var indexController = this;
+
+  return this._dbPromise.then(function(db) {
+    if (!db || indexController._postsView.showingPosts()) return;
+
+    var index = db.transaction('wittrs')
+      .objectStore('wittrs').index('by-date');
+
+    return index.getAll().then(function(messages) {
+      indexController._postsView.addPosts(messages.reverse());
+    });
+  });
+};
+```
+If it's not off line, this will be ran, and we will get our data from the socket and then we can update our cache while populating the new data to the UI
+```
+IndexController.prototype._onSocketMessage = function(data) {
+  var messages = JSON.parse(data);
+
+  this._dbPromise.then(function(db) {
+    if (!db) return;
+
+    var tx = db.transaction('wittrs', 'readwrite');
+    var store = tx.objectStore('wittrs');
+    messages.forEach(function(message) {
+      store.put(message);
+    });
+
+    return store.openCursor(null, 'prev');
+    // TODO: keep the newest 30 entries in 'wittrs',
+    // but delete the rest.
+    //
+    // Hint: you can use .openCursor(null, 'prev') to
+    // open a cursor that goes through an index/store
+    // backwards.
+  }).then(function(cursor) {
+    if(!cursor) return;
+    return cursor.advance(30);
+  }).then(function deleteItems(cursor){
+    if(!cursor) return;
+    cursor.delete();
+    return cursor.continue().then(deleteItems);
+  });
+
+  this._postsView.addPosts(messages);
+};
+```
