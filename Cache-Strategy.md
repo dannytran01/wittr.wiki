@@ -5,7 +5,7 @@
 * [Get user onto the latest version](#latest_ver)
 * [Continually update cache of posts](#continual_update)
     * [Using IDB to store data](#idb_storage)
-* Cache photos
+* [Cache photos](#cache_photo)
     * [Tactic to retrieve photo](#photo_tactic)
 * Cache avatars
 
@@ -183,6 +183,8 @@ IndexController.prototype._onSocketMessage = function(data) {
   this._postsView.addPosts(messages);
 };
 ```
+# <a name="cache_photo"></a>Cache photos
+
 ## <a name="photo_tactic"></a>Tactic to retrieve photo
 Two methods:
 1. Using IDB 
