@@ -197,3 +197,36 @@ IndexController.prototype._onSocketMessage = function(data) {
     2. Faster render, and memory efficient due to streaming
 
 ## <a name="internal_working"></a>How it works?
+1. Browser makes the request to the SW
+1. It goes to the HTTP cache then the internet for the image
+1. Response is sent to both the browser and the cache
+1. Photos should live between version of our apps
+
+**Note: Using the response API, you can only read the 'response' once.**
+```
+response.json(); //it's read! original is gone now
+response.blob(); //dne
+event.respondWith(response); //dne too!!
+```
+Done because the response could be like a GB.
+
+However, it's a problem for photos...see below
+```
+//Original design with the problem
+event.respondWith(
+   caches.open('wittr-contents-imgs').then(cache => {
+      return fetch(request).then(response => {
+         cache.put(request, response);  //It's used HERE! We put it in...it's gone
+         return response;  //UH-OH can't use this AGAIN! 
+      });
+   });
+
+//Correct design with the problem
+event.respondWith(
+   caches.open('wittr-contents-imgs').then(cache => {
+      return fetch(request).then(response => {
+         cache.put(request, response.clone());  //cool! we copied it!
+         return response;  //this won't return an empty response
+      });
+   });
+```
