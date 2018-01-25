@@ -7,6 +7,7 @@
     * [Using IDB to store data](#idb_storage)
 * [Cache photos](#cache_photo)
     * [Tactic to retrieve photo](#photo_tactic)
+    * [How it works?](#internal_working)
 * Cache avatars
 
 ### Side notes:
@@ -186,7 +187,7 @@ IndexController.prototype._onSocketMessage = function(data) {
 # <a name="cache_photo"></a>Cache photos
 
 ## <a name="photo_tactic"></a>Tactic to retrieve photo
-Two methods:
+**Two methods:**
 1. Using IDB 
     1. Problem is that it's slow, need to convert to a blob
     1. Also, need to convert it into an image then add it to the page
@@ -194,3 +195,5 @@ Two methods:
 2. Using cache
     1. Don't need to wait for the whole thing
     2. Faster render, and memory efficient due to streaming
+
+## <a name="internal_working"></a>How it works?
