@@ -6,7 +6,7 @@
 * [Continually update cache of posts](#continual_update)
     * [Using IDB to store data](#idb_storage)
 * Cache photos
-    * [Tactic to retrieve photo)(#photo_tactic)
+    * [Tactic to retrieve photo](#photo_tactic)
 * Cache avatars
 
 ### Side notes:
