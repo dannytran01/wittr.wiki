@@ -6,6 +6,7 @@
 * [Continually update cache of posts](#continual_update)
     * [Using IDB to store data](#idb_storage)
 * Cache photos
+    * [Tactic to retrieve photo)(#photo_tactic)
 * Cache avatars
 
 ### Side notes:
@@ -182,3 +183,12 @@ IndexController.prototype._onSocketMessage = function(data) {
   this._postsView.addPosts(messages);
 };
 ```
+## <a name="photo_tactic"></a>Tactic to retrieve photo
+Two methods:
+1. Using IDB 
+    1. Problem is that it's slow, need to convert to a blob
+    1. Also, need to convert it into an image then add it to the page
+    1. Have to wait for the whole thing before it's displayed
+2. Using cache
+    1. Don't need to wait for the whole thing
+    2. Faster render, and memory efficient due to streaming
